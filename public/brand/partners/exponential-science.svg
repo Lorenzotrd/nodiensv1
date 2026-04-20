@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 64" fill="none">
+  <rect x="4" y="6" width="44" height="44" stroke="#ffffff" stroke-width="2.5" fill="none"/>
+  <path d="M18 44 C 10 40 10 26 22 20 C 32 16 40 22 38 30 C 36 36 26 36 22 30 C 20 28 24 24 30 26 C 40 28 44 18 36 10 C 32 6 30 4 32 2 L 38 2"
+        stroke="#9929FF" stroke-width="4" fill="none" stroke-linecap="round"/>
+  <text x="58" y="30" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="20" fill="#ffffff">Exponential</text>
+  <text x="58" y="50" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="14" fill="#ffffff">Science</text>
+</svg>
