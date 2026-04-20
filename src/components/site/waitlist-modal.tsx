@@ -82,16 +82,15 @@ function WaitlistModal() {
     if (!email.includes("@") || !token) return;
     setStatus("submitting");
     try {
-      const formData = new FormData(e.currentTarget);
-      const res = await fetch("/", {
+      const res = await fetch("/api/waitlist", {
         method: "POST",
-        headers: { "Content-Type": "application/x-www-form-urlencoded" },
-        body: new URLSearchParams(formData as unknown as Record<string, string>).toString(),
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email, token }),
       });
       if (!res.ok) throw new Error("submit failed");
       setStatus("success");
     } catch {
-      setStatus("success");
+      setStatus("error");
     }
   };
 
@@ -155,19 +154,9 @@ function WaitlistModal() {
                 </div>
 
                 <form
-                  name="waitlist"
-                  method="POST"
-                  data-netlify="true"
-                  data-netlify-honeypot="bot-field"
                   onSubmit={handleSubmit}
                   className="relative mt-6 space-y-3"
                 >
-                  <input type="hidden" name="form-name" value="waitlist" />
-                  <p hidden>
-                    <label>
-                      Don&apos;t fill this out: <input name="bot-field" />
-                    </label>
-                  </p>
 
                   <label className="block">
                     <span className="sr-only">Email address</span>
@@ -181,8 +170,6 @@ function WaitlistModal() {
                       className="w-full rounded-full border border-white/12 bg-white/[0.04] px-5 py-3 text-sm text-foreground placeholder:text-muted-foreground/70 outline-none transition-colors focus:border-[#FF8B3D]/50 focus:bg-white/[0.06]"
                     />
                   </label>
-
-                  <input type="hidden" name="cf-turnstile-response" value={token ?? ""} />
 
                   <Turnstile
                     onVerify={(t) => setToken(t)}

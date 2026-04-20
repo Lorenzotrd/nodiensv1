@@ -54,16 +54,6 @@ export default function RootLayout({
       className={`${plexSans.variable} ${plexMono.variable} dark h-full antialiased`}
     >
       <body className="min-h-full flex flex-col relative overflow-x-hidden">
-        <form
-          name="waitlist"
-          data-netlify="true"
-          data-netlify-honeypot="bot-field"
-          hidden
-          aria-hidden
-        >
-          <input type="text" name="email" />
-          <input type="text" name="bot-field" />
-        </form>
         <WaitlistProvider>{children}</WaitlistProvider>
       </body>
     </html>
